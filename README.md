@@ -30,7 +30,7 @@ pnpm lint
 pnpm build
 ```
 
-`next.config.ts` uses `output: "export"`, emitting a static bundle in `out/` compatible with both **GitHub Pages** (`.github/workflows/deploy.yml`) and **Vercel**.
+`next.config.ts` uses `output: "export"`, emitting a static bundle in `out/` deployed on **Vercel** (`https://phillip-le.vercel.app`).
 
 ## Plugging in a Finalized PDF CV
 
