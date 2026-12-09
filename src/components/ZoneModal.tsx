@@ -13,6 +13,7 @@ import {
   Lock,
   Mail,
   ShieldCheck,
+  Sparkles,
   X,
 } from "lucide-react";
 import {
@@ -445,14 +446,22 @@ function AiSimLabModalContent({
           >
             <div className="selector-head">
               <strong>{p.name}</strong>
-              <span className={`vis-badge vis-${p.visibility}`}>
-                {p.visibility === "public" ? (
-                  <Github size={11} aria-hidden="true" />
-                ) : (
-                  <Lock size={11} aria-hidden="true" />
+              <div className="selector-badges">
+                {p.id === "deterministic-2d-sim-engine" && (
+                  <span className="vis-badge vis-sandbox">
+                    <Sparkles size={11} aria-hidden="true" />
+                    Live Sandbox
+                  </span>
                 )}
-                {p.visibility === "public" ? "Public" : "Showcase"}
-              </span>
+                <span className={`vis-badge vis-${p.visibility}`}>
+                  {p.visibility === "public" ? (
+                    <Github size={11} aria-hidden="true" />
+                  ) : (
+                    <Lock size={11} aria-hidden="true" />
+                  )}
+                  {p.visibility === "public" ? "Public" : "Showcase"}
+                </span>
+              </div>
             </div>
             <span>{p.tagline}</span>
           </button>
@@ -543,7 +552,7 @@ function AiSimLabModalContent({
         </div>
       </article>
 
-      <PhysicsLabWidget />
+      {project.id === "deterministic-2d-sim-engine" && <PhysicsLabWidget />}
     </div>
   );
 }
