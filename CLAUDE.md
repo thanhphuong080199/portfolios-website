@@ -1,27 +1,23 @@
-# Portfolio repository notes
+# Portfolio Repository Notes
 
-This is Thanh Phuong Le's bilingual portfolio. It is a React + TypeScript application built with Vite. The published page is a single-page site in `src/App.tsx`.
+Dual-mode Next.js (App Router) + TypeScript portfolio for Phillip Le (Lê Thanh Phương), featuring a decoupled 2D HTML5 Canvas "Tech District" experience and an instant Classic / Fast View CV mode.
 
-## Source of truth
+## Source of Truth & Privacy Rules
 
-- Professional experience: user-provided CV. Do not invent employers, metrics, dates, or confidential client names.
-- Personal projects: public repositories under [thanhphuong080199](https://github.com/thanhphuong080199).
-- Contact details and portrait: directly supplied by the user.
-- English and Vietnamese copy: `src/i18n/locales/en.json` and `vi.json`. Keep their structures aligned.
+- **Single data module:** `src/data/portfolio.ts` drives both Game Mode and Classic View.
+- **Strict NDA discipline:** Never include employer or client company names or proprietary internal product codenames.
+- **Private repo showcases:** Keep `physics-shorts-studio` and `vn-market-copilot` as `visibility: "showcase"` until clean, fresh-history public mirror repositories are published.
 
-## Implementation
+## Engine Separation
 
-- Theme variables live in `src/App.css`. `data-theme` on the document root controls both themes.
-- Theme and language choices are stored in browser storage and should remain usable when storage is unavailable.
-- Navigation uses section anchors. Avoid adding a router unless there is a real second page.
-- Public assets are under `public/`; the portrait is the only profile image used by the site.
+- Keep all 2D game loop, camera, A* pathfinding, input, and canvas rendering logic under `src/engine/`.
+- Keep `src/components/GameCanvas.tsx` a thin React wrapper.
+- Pause `requestAnimationFrame` immediately whenever Classic View is active, a modal is open, or `document.hidden` is true.
 
-## Checks
+## Verification Checks
 
 ```bash
-pnpm install --frozen-lockfile
-pnpm build
+pnpm typecheck
 pnpm lint
+pnpm build
 ```
-
-The GitHub Pages workflow deploys the production build from `main`. Vite uses relative asset paths.
